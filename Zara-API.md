@@ -1,4 +1,3 @@
-Here's the API Documentation with formatted JavaScript code:
 
 **API Documentation**
 
