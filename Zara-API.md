@@ -160,6 +160,18 @@ Zara receives queries in JSON format. However, you can use JavaScript objects th
 }
 ```
 
+**Order by & reverse or DISC:**
+
+```javascript
+{
+  action: "findMany",
+  collection: "users",
+  orderBy:"name",
+  reverse:1
+}
+```
+
+
 **Update by ID:**
 
 ```javascript
