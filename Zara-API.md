@@ -4,7 +4,8 @@
 > [!NOTE]
 > Zara receives queries in JSON format. However, you can use JavaScript objects through the web interface provided by Zara via: `localhost:1111`
 
-**Insert one data object:**
+#### Insert
+insert one object:
 
 ```javascript
 {
@@ -17,7 +18,7 @@
 }
 ```
 
-**Insert many data objects (bulk):**
+Insert many data objects (bulk):
 
 ```javascript
 {
@@ -30,8 +31,9 @@
   ],
 }
 ```
+#### Find
 
-**Select one object:**
+find one object:
 
 ```javascript
 {
@@ -43,7 +45,7 @@
 }
 ```
 
-**Select objects matching conditions:**
+find objects matching conditions:
 
 ```javascript
 {
@@ -55,7 +57,7 @@
 }
 ```
 
-**Select objects matching specific conditions:**
+find objects matching specific conditions:
 
 ```javascript
 {
@@ -68,20 +70,24 @@
 }
 ```
 
-**Supported comparison operators:**
+Supported comparison operators:
 
  `$eq` equal
+
  `$nq` not equal
+
  `$lt` less than
+
  `$gt` greater than
+
  `$ge` greater than or equal to
+
  `$le` less than or equal to
 
-**Select objects matching any value in list:**
-
-* **Number list:**
+Select objects matching any value in list:
 
 ```javascript
+// Number list:
 {
   action: "findMany",
   collection: "users",
@@ -89,11 +95,8 @@
     age: { $in: [12, 23, 34] },
   },
 }
-```
 
-* **String list:**
-
-```javascript
+// String list:
 {
   action: "findMany",
   collection: "users",
@@ -103,11 +106,10 @@
 }
 ```
 
-**Select objects that do not match any value in list:**
-
-* **Number list:**
+Select objects that do not match any value in list:
 
 ```javascript
+// Number list:
 {
   action: "findMany",
   collection: "users",
@@ -115,11 +117,9 @@
     age: { $nin: [12, 23, 34] },
   },
 }
-```
 
-* **String list:**
+// String list:
 
-```javascript
 {
   action: "findMany",
   collection: "users",
@@ -129,7 +129,7 @@
 }
 ```
 
-**Select objects matching any conditions by $or operator:**
+Select objects matching any conditions by $or operator:
 
 ```javascript
 {
@@ -144,7 +144,7 @@
 }
 ```
 
-**Select objects matching all conditions by $and operator:**
+Select objects that matching all conditions by $and operator:
 
 ```javascript
 {
@@ -159,7 +159,7 @@
 }
 ```
 
-**Sub Query: 
+#### Sub Query: 
 
 ```javascript
 {
@@ -172,7 +172,7 @@
   }
 }
 ```
-you can nested more of subqueries
+nested more of subqueries
 
 ```javascript
 {
@@ -189,19 +189,19 @@ you can nested more of subqueries
 }
 ```
 
-**Order by & reverse or DISC:**
+Order by & reverse or DISC:
 
 ```javascript
 {
   action: "findMany",
   collection: "users",
   orderBy:"name",
-  reverse:1 // will change
+  reverse:1 // will be change
 }
 ```
+#### Update
 
-
-**Update by ID:**
+Update by ID:
 
 ```javascript
 {
@@ -215,7 +215,7 @@ you can nested more of subqueries
 }
 ```
 
-**Update one or more documents matching criteria:**
+Update one or more documents matching criteria:
 
 ```javascript
 {
@@ -229,9 +229,9 @@ you can nested more of subqueries
 }
 ```
 
-**Delete**
+#### Delete
 
-**Delete the first document matching conditions:**
+Delete the first document matching conditions:
 
 ```javascript
 {
