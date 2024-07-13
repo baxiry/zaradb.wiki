@@ -1,9 +1,8 @@
 
-**API Documentation**
+## API Documentation
 
-**Note**
-
-Zara receives queries in JSON format. However, you can use JavaScript objects through the web interface provided by Zara via: `localhost:1111`
+> [!NOTE]
+> Zara receives queries in JSON format. However, you can use JavaScript objects through the web interface provided by Zara via: `localhost:1111`
 
 **Insert one data object:**
 
@@ -71,12 +70,12 @@ Zara receives queries in JSON format. However, you can use JavaScript objects th
 
 **Supported comparison operators:**
 
-* $eq (equal)
-* $nq (not equal)
-* $lt (less than)
-* $gt (greater than)
-* $ge (greater than or equal to)
-* $le (less than or equal to)
+ `$eq` equal
+ `$nq` not equal
+ `$lt` less than
+ `$gt` greater than
+ `$ge` greater than or equal to
+ `$le` less than or equal to
 
 **Select objects matching any value in list:**
 
@@ -99,7 +98,7 @@ Zara receives queries in JSON format. However, you can use JavaScript objects th
   action: "findMany",
   collection: "users",
   match: {
-    name: { $in: ["akram", "zaid"] },
+    name: { $in: ["Hohn", "Zaid"] },
   },
 }
 ```
@@ -160,6 +159,36 @@ Zara receives queries in JSON format. However, you can use JavaScript objects th
 }
 ```
 
+**Sub Query: 
+
+```javascript
+{
+  action:"findMany",
+  collection:"test",
+  match:{age:{$lt:30}},
+  subQuery:{
+      collection:"users",
+      match:{age:{$lt:50}}
+  }
+}
+```
+you can nested more of subqueries
+
+```javascript
+{
+  action:"findMany",
+  collection:"test",
+  match:{age:{$lt:30}},
+  subQuery:{
+      collection:"users",
+      match:{age:{$lt:50}},
+      subQuery:{
+         collection:"emples",
+         match:{name:{$c:"a"}},
+  }
+}
+```
+
 **Order by & reverse or DISC:**
 
 ```javascript
@@ -167,7 +196,7 @@ Zara receives queries in JSON format. However, you can use JavaScript objects th
   action: "findMany",
   collection: "users",
   orderBy:"name",
-  reverse:1
+  reverse:1 // will change
 }
 ```
 
