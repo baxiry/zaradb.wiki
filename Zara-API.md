@@ -31,7 +31,7 @@ Insert many data objects (bulk):
   ],
 }
 ```
-#### Find
+#### Find & match
 
 find one object:
 
@@ -84,7 +84,7 @@ Supported comparison operators:
 
  `$le` less than or equal to
 
-Select objects matching any value in list:
+find objects matching any value in list:
 
 ```javascript
 // Number list:
@@ -129,7 +129,7 @@ Select objects that do not match any value in list:
 }
 ```
 
-Select objects matching any conditions by $or operator:
+find objects matching any conditions by $or operator:
 
 ```javascript
 {
@@ -144,7 +144,7 @@ Select objects matching any conditions by $or operator:
 }
 ```
 
-Select objects that matching all conditions by $and operator:
+find objects that matching all conditions by $and operator:
 
 ```javascript
 {
