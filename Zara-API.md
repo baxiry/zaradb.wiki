@@ -159,36 +159,6 @@ find objects that matching all conditions by $and operator:
 }
 ```
 
-#### Sub Query: 
-
-```javascript
-{
-  action:"findMany",
-  collection:"test",
-  match:{age:{$lt:30}},
-  subQuery:{
-      collection:"users",
-      match:{age:{$lt:50}}
-  }
-}
-```
-nested more of subqueries
-
-```javascript
-{
-  action:"findMany",
-  collection:"test",
-  match:{age:{$lt:30}},
-  subQuery:{
-      collection:"users",
-      match:{age:{$lt:50}},
-      subQuery:{
-         collection:"emples",
-         match:{name:{$c:"a"}},
-  }
-}
-```
-
 Order by & reverse or DISC:
 
 ```javascript
