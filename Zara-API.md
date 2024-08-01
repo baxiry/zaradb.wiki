@@ -25,9 +25,9 @@ Insert many data objects (bulk):
   action: "insertMany",
   collection: "users",
   data: [
-    { name: "jalal", age: 23 },
-    { name: "akram", age: 30 },
-    { name: "hasna", age: 35 },
+    { name: "Jalal", age: 23 },
+    { name: "Alex", age: 30 },
+    { name: "Adam", age: 35 },
   ],
 }
 ```
@@ -52,7 +52,7 @@ find objects matching conditions:
   action: "findMany",
   collection: "users",
   match: {
-    name: "adam",
+    name: "Adam",
   },
 }
 ```
@@ -65,7 +65,7 @@ find objects matching specific conditions:
   collection: "users",
   match: {
     name: "adam",
-    age: { $gt: 12 }, // Greater than 12
+    age: { $gt: 18 }, // Greater than 18
   },
 }
 ```
@@ -95,7 +95,8 @@ find objects matching any value in list:
     age: { $in: [12, 23, 34] },
   },
 }
-
+```
+```javascript
 // String list:
 {
   action: "findMany",
@@ -117,7 +118,8 @@ Select objects that do not match any value in list:
     age: { $nin: [12, 23, 34] },
   },
 }
-
+```
+```javascript
 // String list:
 
 {
@@ -179,7 +181,7 @@ Update by ID:
   collection: "users",
   _id: 3,
   data: {
-    name: "hosam",
+    name: "Alex",
     age: 10,
   },
 }
@@ -194,7 +196,7 @@ Update one or more documents matching criteria:
   match: { _id: { $gt: 33 } }, // greater than 33
   data: {
     name: "hosam",
-    age: 10,
+    age: 20,
   },
 }
 ```
