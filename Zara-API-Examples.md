@@ -54,18 +54,28 @@ Operators works both str & number:
  `$le` less than or equal to
 
 Operators that works with Str only:
+
  `$st` string is starts with
+
  `$ns` not starts with
+
  `$en` ends with
+
  `$nen` not ends with
- `$c` contains ?
+
+ `$c` contains
+
  `$nc` not contain
 
 Contain Str Operators that works with lists:
- `$can` str contain any ?
- `$nca` str not contain any ?
- `$cal` str contain all ?
- `$nca` str not contain all ?
+
+ `$can` str contain any
+
+ `$nca` str not contain any
+
+ `$cal` str contain all
+
+ `$nca` str not contain all
 
 find objects matching any value in list:
 
