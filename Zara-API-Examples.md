@@ -83,6 +83,16 @@ insert one object:
 
  `$nca` str not contain all
 
+***Start Str Operators that works with lists:***
+
+ `$san` str starts with any
+
+ `$nsa` str not starts with any
+
+ `$ean` str ends with any
+
+ `$nea` str not ends with any
+
 ***find objects matching any value in list:***
 
 ```javascript
@@ -222,7 +232,7 @@ find any object whose name does not match any value in the list.
 }
 ```
 
-#### Delete
+### Delete
 
 ***Delete the first document matching conditions:***
 
@@ -233,4 +243,6 @@ find any object whose name does not match any value in the list.
   match: {
     name: "adam",
     age: { $gt: 12 },
-  },
+  }
+}
+```
