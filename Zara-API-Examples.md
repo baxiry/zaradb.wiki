@@ -18,7 +18,7 @@ insert one object:
 }
 ```
 
-Insert many data objects (bulk):
+***Insert many data objects (bulk):***
 
 ```javascript
 {
@@ -32,7 +32,7 @@ Insert many data objects (bulk):
 }
 ```
 ### Find & match
-find objects matching specific conditions:
+***find objects matching specific conditions:***
 
 ```javascript
 {
@@ -61,7 +61,7 @@ find objects matching specific conditions:
 
 ***Operators that works with Str only:***
 
- `$st` string is starts with
+ `$st` starts with
 
  `$ns` not starts with
 
@@ -107,9 +107,8 @@ find objects matching specific conditions:
 ```
 
 ***Select objects that do not match any value in list:***
-
+find any object whose age does not match any value in the list.
 ```javascript
-// Number list:
 {
   action: "findMany",
   collection: "users",
@@ -118,9 +117,8 @@ find objects matching specific conditions:
   },
 }
 ```
+find any object whose name does not match any value in the list.
 ```javascript
-// String list:
-
 {
   action: "findMany",
   collection: "users",
