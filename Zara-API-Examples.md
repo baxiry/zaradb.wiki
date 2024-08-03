@@ -4,7 +4,7 @@
 > [!NOTE]
 > Zara receives queries in JSON format. However, you can use JavaScript objects through the web interface provided by Zara via: `localhost:1111`
 
-#### Insert
+### Insert
 insert one object:
 
 ```javascript
@@ -31,7 +31,7 @@ Insert many data objects (bulk):
   ],
 }
 ```
-#### Find & match
+### Find & match
 find objects matching specific conditions:
 
 ```javascript
@@ -45,15 +45,21 @@ find objects matching specific conditions:
 }
 ```
 
-Operators works both str & number:
+***Operators works with str & number:***
+
  `$eq` equal
+
  `$ne` not equal
+
  `$lt` less than
+
  `$gt` greater than
+
  `$ge` greater than or equal to
+
  `$le` less than or equal to
 
-Operators that works with Str only:
+***Operators that works with Str only:***
 
  `$st` string is starts with
 
@@ -67,7 +73,7 @@ Operators that works with Str only:
 
  `$nc` not contain
 
-Contain Str Operators that works with lists:
+***Contain Str Operators that works with lists:***
 
  `$can` str contain any
 
@@ -77,7 +83,7 @@ Contain Str Operators that works with lists:
 
  `$nca` str not contain all
 
-find objects matching any value in list:
+***find objects matching any value in list:***
 
 ```javascript
 // Number list:
@@ -100,7 +106,7 @@ find objects matching any value in list:
 }
 ```
 
-Select objects that do not match any value in list:
+***Select objects that do not match any value in list:***
 
 ```javascript
 // Number list:
@@ -124,7 +130,7 @@ Select objects that do not match any value in list:
 }
 ```
 
-find objects matching any conditions by `$or` operator:
+***find objects matching any conditions by `$or` operator:***
 
 ```javascript
 {
@@ -139,7 +145,7 @@ find objects matching any conditions by `$or` operator:
 }
 ```
 
-find objects that matching all conditions by `$and` operator:
+***find objects that matching all conditions by `$and` operator:***
 
 ```javascript
 {
@@ -154,7 +160,7 @@ find objects that matching all conditions by `$and` operator:
 }
 ```
 
-find one object:
+***find one object:***
 
 ```javascript
 {
@@ -166,7 +172,7 @@ find one object:
 }
 ```
 
-find objects matching conditions:
+***find objects matching conditions:***
 
 ```javascript
 {
@@ -178,7 +184,7 @@ find objects matching conditions:
 }
 ```
 
-Order by & reverse result:
+***Order by & reverse result:***
 
 ```javascript
 {
@@ -190,7 +196,7 @@ Order by & reverse result:
 ```
 ### Update
 
-Update by ID:
+***Update by ID:***
 
 ```javascript
 {
@@ -204,7 +210,7 @@ Update by ID:
 }
 ```
 
-Update one or more documents matching criteria:
+***Update one or more documents matching criteria:***
 
 ```javascript
 {
@@ -220,7 +226,7 @@ Update one or more documents matching criteria:
 
 #### Delete
 
-Delete the first document matching conditions:
+***Delete the first document matching conditions:***
 
 ```javascript
 {
