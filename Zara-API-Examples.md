@@ -32,6 +32,117 @@ Insert many data objects (bulk):
 }
 ```
 #### Find & match
+find objects matching specific conditions:
+
+```javascript
+{
+  action: "findMany",
+  collection: "users",
+  match: {
+    name: "adam",
+    age: { $gt: 18 }, // Greater than 18
+  },
+}
+```
+
+Operators works both str & number:
+ `$eq` equal
+ `$ne` not equal
+ `$lt` less than
+ `$gt` greater than
+ `$ge` greater than or equal to
+ `$le` less than or equal to
+
+Operators that works with Str only:
+ `$st` string is starts with
+ `$ns` not starts with
+ `$en` ends with
+ `$nen` not ends with
+ `$c` contains ?
+ `$nc` not contain
+
+Contain Str Operators that works with lists:
+ `$can` str contain any ?
+ `$nca` str not contain any ?
+ `$cal` str contain all ?
+ `$nca` str not contain all ?
+
+find objects matching any value in list:
+
+```javascript
+// Number list:
+{
+  action: "findMany",
+  collection: "users",
+  match: {
+    age: { $in: [12, 23, 34] },
+  },
+}
+```
+```javascript
+// String list:
+{
+  action: "findMany",
+  collection: "users",
+  match: {
+    name: { $in: ["Hohn", "Zaid"] },
+  },
+}
+```
+
+Select objects that do not match any value in list:
+
+```javascript
+// Number list:
+{
+  action: "findMany",
+  collection: "users",
+  match: {
+    age: { $nin: [12, 23, 34] },
+  },
+}
+```
+```javascript
+// String list:
+
+{
+  action: "findMany",
+  collection: "users",
+  match: {
+    name: { $nin: ["akram", "zaid"] },
+  },
+}
+```
+
+find objects matching any conditions by `$or` operator:
+
+```javascript
+{
+  action: "findMany",
+  collection: "users",
+  match: {
+    $or: [
+      { name: { $eq: "akram" } },
+      { age: { $gt: 13 } },
+    ],
+  },
+}
+```
+
+find objects that matching all conditions by `$and` operator:
+
+```javascript
+{
+  action: "findMany",
+  collection: "users",
+  match: {
+    $and: [
+      { name: { $eq: "akram" } },
+      { age: { $gt: 13 } },
+    ],
+  },
+}
+```
 
 find one object:
 
@@ -57,7 +168,7 @@ find objects matching conditions:
 }
 ```
 
-Order by & reverse or DISC:
+Order by & reverse result:
 
 ```javascript
 {
@@ -67,7 +178,7 @@ Order by & reverse or DISC:
   reverse:1 // will be change
 }
 ```
-#### Update
+### Update
 
 Update by ID:
 
