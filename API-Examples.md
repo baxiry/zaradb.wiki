@@ -9,8 +9,8 @@ insert one object:
 
 ```javascript
 {
-  action: "insert",
   collection: "users",
+  action: "insert",
   data: {
     name: "adam",
     age: 23,
@@ -22,8 +22,8 @@ insert one object:
 
 ```javascript
 {
-  action: "insertMany",
   collection: "users",
+  action: "insertMany",
   data: [
     { name: "Jalal", age: 23 },
     { name: "Alex", age: 30 },
@@ -36,8 +36,8 @@ insert one object:
 
 ```javascript
 {
-  action: "findMany",
   collection: "users",
+  action: "findMany",
   match: {
     name: "adam",
     age: { $gt: 18 }, // Greater than 18
@@ -45,61 +45,61 @@ insert one object:
 }
 ```
 
-***Operators works with str & number:***
+***Operators works with string & number:***
 
- `$eq` equal
+ `$eq` equal, e.g `match:{age:{$eq: 20}}`
 
- `$ne` not equal
+ `$ne` not equal  `match:{age:{$ne: 20}}`
 
- `$lt` less than
+ `$lt` less than, e.g `match:{age:{$lt: 20}}`
 
- `$gt` greater than
+ `$gt` greater then, e.g `match:{age:{$gt: 20}}`
 
- `$ge` greater than or equal to
+ `$ge` greater than or equal to, e.g `match:{age:{$ge: 20}}`
 
- `$le` less than or equal to
+ `$le` less than or equal to, e.g `match:{age:{$le: 20}}`
 
-***Operators that works with Str only:***
+***Operators that works with string only:***
 
- `$st` starts with
+ `$st` starts with, e.g `match:{name:{$st: "x"}}`
 
- `$ns` not starts with
+ `$ns` not starts with, e.g `match:{name:{$le: "x"}}`
 
- `$en` ends with
+ `$en` ends with, e.g `match:{name:{$le: "x"}}`
 
- `$nen` not ends with
+ `$nen` not ends with, e.g `match:{name:{$le: "x"}}`
 
- `$c` contains
+ `$c` contains, e.g `match:{name:{$le: "x"}}`
 
- `$nc` not contain
+ `$nc` not contain, e.g `match:{name:{$le: "x"}}`
 
-***Contain Str Operators that works with lists:***
+***Contain String Operators that works with lists:***
 
- `$can` str contain any
+ `$can` str contains any, e.g `match:{name:{$can: ['a','b','c']}}`
 
- `$nca` str not contain any
+ `$nca` str not contain any, e.g `match:{name:{$nca: ['a','b','c']}}`
 
- `$cal` str contain all
+ `$cal` str contain all, e.g `match:{name:{$cal: ['a','b','c']}}`
 
- `$nca` str not contain all
+ `$nca` str not contain all, e.g `match:{name:{$nca: ['a','b','c']}}`
 
 ***Start Str Operators that works with lists:***
 
- `$san` str starts with any
+ `$san` str starts with any, e.g `match:{name:{$san: ['a','b','c']}}`
 
- `$nsa` str not starts with any
+ `$nsa` str not starts with any, e.g `match:{name:{$nsa: ['a','b','c']}}`
 
- `$ean` str ends with any
+ `$ean` str ends with any, e.g `match:{name:{$ean: ['a','b','c']}}`
 
- `$nea` str not ends with any
+ `$nea` str not ends with any, e.g `match:{name:{$nea: ['a','b','c']}}`
 
 ***find objects matching any value in list:***
 
 ```javascript
 // Number list:
 {
-  action: "findMany",
   collection: "users",
+  action: "findMany",
   match: {
     age: { $in: [12, 23, 34] },
   },
@@ -108,8 +108,8 @@ insert one object:
 ```javascript
 // String list:
 {
-  action: "findMany",
   collection: "users",
+  action: "findMany",
   match: {
     name: { $in: ["Hohn", "Zaid"] },
   },
@@ -120,8 +120,8 @@ insert one object:
 find any object whose age does not match any value in the list.
 ```javascript
 {
-  action: "findMany",
   collection: "users",
+  action: "findMany",
   match: {
     age: { $nin: [12, 23, 34] },
   },
@@ -130,8 +130,8 @@ find any object whose age does not match any value in the list.
 find any object whose name does not match any value in the list.
 ```javascript
 {
-  action: "findMany",
   collection: "users",
+  action: "findMany",
   match: {
     name: { $nin: ["akram", "zaid"] },
   },
@@ -142,8 +142,8 @@ find any object whose name does not match any value in the list.
 
 ```javascript
 {
-  action: "findMany",
   collection: "users",
+  action: "findMany",
   match: {
     $or: [
       { name: { $eq: "akram" } },
@@ -157,8 +157,8 @@ find any object whose name does not match any value in the list.
 
 ```javascript
 {
-  action: "findMany",
   collection: "users",
+  action: "findMany",
   match: {
     $and: [
       { name: { $eq: "akram" } },
@@ -172,8 +172,8 @@ find any object whose name does not match any value in the list.
 
 ```javascript
 {
-  action: "findOne",
   collection: "users",
+  action: "findOne",
   match: {
     name: "adam",
   },
@@ -184,8 +184,8 @@ find any object whose name does not match any value in the list.
 
 ```javascript
 {
-  action: "findMany",
   collection: "users",
+  action: "findMany",
   match: {
     name: "Adam",
   },
@@ -196,8 +196,8 @@ find any object whose name does not match any value in the list.
 
 ```javascript
 {
-  action: "findMany",
   collection: "users",
+  action: "findMany",
   orderBy:"name",
   reverse:1 // will be change
 }
@@ -208,8 +208,8 @@ find any object whose name does not match any value in the list.
 
 ```javascript
 {
-  action: "updateById",
   collection: "users",
+  action: "updateById",
   _id: 3,
   data: {
     name: "Alex",
@@ -222,8 +222,8 @@ find any object whose name does not match any value in the list.
 
 ```javascript
 {
-  action: "updateOne",
   collection: "users",
+  action: "updateOne",
   match: { _id: { $gt: 33 } }, // greater than 33
   data: {
     name: "hosam",
@@ -238,8 +238,8 @@ find any object whose name does not match any value in the list.
 
 ```javascript
 {
-  action: "deleteOne",
   collection: "users",
+  action: "deleteOne",
   match: {
     name: "adam",
     age: { $gt: 12 },
