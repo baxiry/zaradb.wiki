@@ -61,39 +61,39 @@ insert one object:
 
 ***Operators that works with string only:***
 
- `$st` starts with, e.g `match:{name:{$st: "x"}}`
+ `$st` string starts with, e.g `match:{name:{$st: "x"}}`
 
- `$ns` not starts with, e.g `match:{name:{$le: "x"}}`
+ `$ns` string not starts with, e.g `match:{name:{$le: "x"}}`
 
- `$en` ends with, e.g `match:{name:{$le: "x"}}`
+ `$en` string ends with, e.g `match:{name:{$le: "x"}}`
 
- `$nen` not ends with, e.g `match:{name:{$le: "x"}}`
+ `$nen` string not ends with, e.g `match:{name:{$le: "x"}}`
 
- `$c` contains, e.g `match:{name:{$le: "x"}}`
+ `$c` string contains, e.g `match:{name:{$le: "x"}}`
 
- `$nc` not contain, e.g `match:{name:{$le: "x"}}`
+ `$nc` string not contain, e.g `match:{name:{$le: "x"}}`
 
-***Contain String Operators that works with lists:***
+***Contain.*** String Operators that works with lists:
 
- `$can` str contains any, e.g `match:{name:{$can: ['a','b','c']}}`
+ `$can` string contains any, e.g `match:{name:{$can: ['a','b','c']}}`
 
- `$nca` str not contain any, e.g `match:{name:{$nca: ['a','b','c']}}`
+ `$nca` string not contain any, e.g `match:{name:{$nca: ['a','b','c']}}`
 
- `$cal` str contain all, e.g `match:{name:{$cal: ['a','b','c']}}`
+ `$cal` string contain all, e.g `match:{name:{$cal: ['a','b','c']}}`
 
- `$nca` str not contain all, e.g `match:{name:{$nca: ['a','b','c']}}`
+ `$nca` string not contain all, e.g `match:{name:{$nca: ['a','b','c']}}`
 
-***Start Str Operators that works with lists:***
+***Start.*** String Operators that works with lists:
 
- `$san` str starts with any, e.g `match:{name:{$san: ['a','b','c']}}`
+ `$san` string starts with any, e.g `match:{name:{$san: ['a','b','c']}}`
 
- `$nsa` str not starts with any, e.g `match:{name:{$nsa: ['a','b','c']}}`
+ `$nsa` string not starts with any, e.g `match:{name:{$nsa: ['a','b','c']}}`
 
- `$ean` str ends with any, e.g `match:{name:{$ean: ['a','b','c']}}`
+ `$ean` string ends with any, e.g `match:{name:{$ean: ['a','b','c']}}`
 
- `$nea` str not ends with any, e.g `match:{name:{$nea: ['a','b','c']}}`
+ `$nea` string not ends with any, e.g `match:{name:{$nea: ['a','b','c']}}`
 
-***find objects matching any value in list:***
+#### find objects matching any value in list:
 
 ```javascript
 // Number list:
@@ -116,7 +116,7 @@ insert one object:
 }
 ```
 
-***Select objects that do not match any value in list:***
+#### Select objects that do not match any value in list:
 find any object whose age does not match any value in the list.
 ```javascript
 {
@@ -127,7 +127,7 @@ find any object whose age does not match any value in the list.
   },
 }
 ```
-find any object whose name does not match any value in the list.
+#### find any object whose name does not match any value in the list.
 ```javascript
 {
   collection: "users",
@@ -138,7 +138,7 @@ find any object whose name does not match any value in the list.
 }
 ```
 
-***find objects matching any conditions by `$or` operator:***
+#### find objects matching any conditions by `$or` operator:
 
 ```javascript
 {
@@ -153,7 +153,7 @@ find any object whose name does not match any value in the list.
 }
 ```
 
-***find objects that matching all conditions by `$and` operator:***
+#### find objects that matching all conditions by `$and` operator:
 
 ```javascript
 {
@@ -168,7 +168,7 @@ find any object whose name does not match any value in the list.
 }
 ```
 
-***find one object:***
+#### find one object:
 
 ```javascript
 {
@@ -180,7 +180,7 @@ find any object whose name does not match any value in the list.
 }
 ```
 
-***find objects matching conditions:***
+#### find objects matching conditions:
 
 ```javascript
 {
@@ -192,15 +192,17 @@ find any object whose name does not match any value in the list.
 }
 ```
 
-***Order by & reverse result:***
+### Sort by & reverse result:
 
 ```javascript
 {
   collection: "users",
   action: "findMany",
-  orderBy:"name",
-  reverse:1 // will be change
+  sort:{name:1, age:1},
 }
+// sort by name. names are equal then sort by age
+// param 1 = Ascending, anything else = Descending
+// Preferably use 0 for Descending
 ```
 ### Update
 
