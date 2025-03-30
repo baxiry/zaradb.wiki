@@ -63,15 +63,15 @@ insert one object:
 
  `$st` string starts with, e.g `match:{name:{$st: "x"}}`
 
- `$ns` string not starts with, e.g `match:{name:{$le: "x"}}`
+ `$ns` string not starts with, e.g `match:{name:{$ns: "x"}}`
 
- `$en` string ends with, e.g `match:{name:{$le: "x"}}`
+ `$en` string ends with, e.g `match:{name:{$en: "x"}}`
 
- `$nen` string not ends with, e.g `match:{name:{$le: "x"}}`
+ `$nen` string not ends with, e.g `match:{name:{$nen: "x"}}`
 
- `$c` string contains, e.g `match:{name:{$le: "x"}}`
+ `$c` string contains, e.g `match:{name:{$c: "x"}}`
 
- `$nc` string not contain, e.g `match:{name:{$le: "x"}}`
+ `$nc` string not contain, e.g `match:{name:{$nc: "x"}}`
 
 ***Contain.*** String Operators that works with lists:
 
@@ -111,7 +111,7 @@ insert one object:
   collection: "users",
   action: "findMany",
   match: {
-    name: { $in: ["Hohn", "Zaid"] },
+    name: { $in: ["John", "Zaid"] },
   },
 }
 ```
